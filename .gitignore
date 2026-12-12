@@ -1,0 +1,8 @@
+.local/
+/kwgn-ledger
+/dist/
+web/node_modules/
+*.db
+*.db-*
+internal/web/dist/*
+!internal/web/dist/.keep

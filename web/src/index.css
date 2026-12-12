@@ -1,0 +1,310 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/*
+ * kwgn ledger: the iOS app's design language on the web (kwgn/kwgn/Components/Theme/KwgnTheme.swift).
+ *
+ * - Fraunces (serif) for headings, names and every RM amount, with lining tabular digits so money lines up.
+ * - The system font for controls, labels and sentences; mono only for machine things (account numbers, row keys).
+ * - Flat charcoal or paper surfaces separated by 1px hairlines; no shadows. Cards 14px, tiles 10px, chips capsules.
+ * - One decorative colour, electric blue. Green, orange and red mean something (settled, needs you, wrong) and are
+ *   never decoration.
+ * - Five flow colours, one per thing money can do, used the same way in every pill, bar and band.
+ *
+ * Tokens are shadcn's names (background, card, muted, border, ring...) plus kwgn's: highlight, positive, warning,
+ * negative, and flow-*. Dark mode follows the system unless the sidebar's switch says otherwise (.dark / .light on
+ * <html>).
+ */
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@font-face {
+  font-family: "Fraunces";
+  src: url("./assets/fonts/fraunces.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Fraunces";
+  src: url("./assets/fonts/fraunces-italic.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Borel";
+  src: url("./assets/fonts/borel.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  --radius: 10px;
+
+  --background: #f6f6f4; /* canvas */
+  --foreground: #151515; /* ink */
+  --card: #ffffff; /* surface */
+  --card-foreground: #151515;
+  --popover: #ffffff;
+  --popover-foreground: #151515;
+  --primary: #151515;
+  --primary-foreground: #f6f6f4;
+  --secondary: #efefec; /* raised */
+  --secondary-foreground: #151515;
+  --muted: #efefec;
+  --muted-foreground: #6b6b68; /* ink secondary */
+  --faint: #a3a3a0; /* ink tertiary: hints only, never needed to understand */
+  --accent: #efefec;
+  --accent-foreground: #151515;
+  --destructive: #e0302b;
+  --border: #e3e3df; /* hairline */
+  --input: #dcdcd7;
+  --ring: #0a66ff;
+
+  --highlight: #0a66ff; /* the one decorative colour */
+  --highlight-ink: #0a57d6; /* the same blue where it is small text */
+  --highlight-soft: #dce8ff;
+  --positive: #1f9d55; /* settled */
+  --positive-ink: #17804a;
+  --warning: #e0680b; /* needs you */
+  --warning-ink: #b85407;
+  --negative: #e0302b; /* wrong */
+  --negative-ink: #c22520;
+
+  /* What money did: one colour each, everywhere. */
+  --flow-expense: #0a66ff; /* spent */
+  --flow-income: #13756b; /* earned */
+  --flow-internal: #8a8a85; /* moved to your own */
+  --flow-debt: #a9822f; /* paid down debt */
+  --flow-unknown: #e0680b; /* not yet explained */
+
+  /* From Maybank2u, not on a statement yet: violet, the one hue nothing else uses. Drawn beside confirmed
+     figures, never mixed into them; striped in charts. */
+  --provisional: #7a5af8;
+  --provisional-ink: #5b3fd0;
+
+  --sidebar: #f6f6f4;
+  --sidebar-foreground: #151515;
+  --sidebar-primary: #151515;
+  --sidebar-primary-foreground: #f6f6f4;
+  --sidebar-accent: #ffffff;
+  --sidebar-accent-foreground: #151515;
+  --sidebar-border: #e3e3df;
+  --sidebar-ring: #0a66ff;
+
+  --chart-1: var(--flow-expense);
+  --chart-2: var(--flow-income);
+  --chart-3: var(--flow-internal);
+  --chart-4: var(--flow-debt);
+  --chart-5: var(--flow-unknown);
+  color-scheme: light;
+}
+
+/* The dark palette, applied by .dark on <html> (set from the system or the switch before first paint). */
+.dark {
+  --background: #111111;
+  --foreground: #f2f2f2;
+  --card: #1c1c1c;
+  --card-foreground: #f2f2f2;
+  --popover: #222222;
+  --popover-foreground: #f2f2f2;
+  --primary: #f2f2f2;
+  --primary-foreground: #111111;
+  --secondary: #262626;
+  --secondary-foreground: #f2f2f2;
+  --muted: #262626;
+  --muted-foreground: #9a9a9a;
+  --faint: #666664;
+  --accent: #262626;
+  --accent-foreground: #f2f2f2;
+  --destructive: #ff5c57;
+  --border: #2e2e2e;
+  --input: #383838;
+  --ring: #3d85ff;
+
+  --highlight: #2f7bff;
+  --highlight-ink: #6aa3ff;
+  --highlight-soft: #0b2350;
+  --positive: #3dd68c;
+  --positive-ink: #3dd68c;
+  --warning: #ff8a3d;
+  --warning-ink: #ff9a55;
+  --negative: #ff5c57;
+  --negative-ink: #ff7570;
+
+  --flow-expense: #3d85ff;
+  --flow-income: #45bfae;
+  --flow-internal: #8f8f8a;
+  --flow-debt: #d7b36a;
+  --flow-unknown: #ff8a3d;
+
+  --provisional: #9b85ff;
+  --provisional-ink: #b6a6ff;
+
+  --sidebar: #111111;
+  --sidebar-foreground: #f2f2f2;
+  --sidebar-primary: #f2f2f2;
+  --sidebar-primary-foreground: #111111;
+  --sidebar-accent: #1c1c1c;
+  --sidebar-accent-foreground: #f2f2f2;
+  --sidebar-border: #2e2e2e;
+  --sidebar-ring: #3d85ff;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Fraunces", ui-serif, Georgia, serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  --font-brand: "Borel", "Fraunces", cursive;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: 14px;
+  --radius-2xl: 18px;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-faint: var(--faint);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-highlight: var(--highlight);
+  --color-highlight-ink: var(--highlight-ink);
+  --color-highlight-soft: var(--highlight-soft);
+  --color-positive: var(--positive);
+  --color-positive-ink: var(--positive-ink);
+  --color-warning: var(--warning);
+  --color-warning-ink: var(--warning-ink);
+  --color-negative: var(--negative);
+  --color-negative-ink: var(--negative-ink);
+
+  --color-flow-expense: var(--flow-expense);
+  --color-flow-income: var(--flow-income);
+  --color-flow-internal: var(--flow-internal);
+  --color-flow-debt: var(--flow-debt);
+  --color-flow-unknown: var(--flow-unknown);
+  --color-provisional: var(--provisional);
+  --color-provisional-ink: var(--provisional-ink);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  /* Fraunces ships with WONK on; the app uses it plain, like the iOS app. */
+  .font-serif,
+  h1,
+  h2,
+  h3 {
+    font-variation-settings: "SOFT" 0, "WONK" 0;
+    font-optical-sizing: auto;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-serif;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  a {
+    color: inherit;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--highlight) 22%, transparent);
+  }
+  input[type="search"]::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+  }
+}
+
+/* Money and counts: Fraunces with lining, tabular digits, so a column of amounts lines up to the sen. */
+@utility num {
+  font-family: var(--font-serif);
+  font-variation-settings: "SOFT" 0, "WONK" 0;
+  font-optical-sizing: auto;
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+  letter-spacing: 0;
+}
+
+/* The small label above a block: "SPENT IN OCTOBER". */
+@utility eyebrow {
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+/* A link inside text: the highlight ink, underlined on hover. */
+@utility link {
+  color: var(--highlight-ink);
+  text-underline-offset: 3px;
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+/* A soft tint of a colour with readable text in it, for chips: tint-flow-income, tint-warning. */
+@utility tint-* {
+  background-color: color-mix(in oklab, --value(--color-*) 13%, transparent);
+  color: color-mix(in oklab, --value(--color-*) 78%, var(--foreground));
+}
+
+/* Scrolls by wheel, trackpad, touch and keys, with no bar drawn: the spreadsheet's grid. */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Violet stripes: a bar or tile made of money not on a statement yet. */
+@utility stripes-provisional {
+  background-image: repeating-linear-gradient(
+    135deg,
+    var(--provisional) 0 2px,
+    color-mix(in oklab, var(--provisional) 35%, transparent) 2px 5px
+  );
+}
